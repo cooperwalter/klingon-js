@@ -4,7 +4,7 @@
 Suq http = require('node:http');
 
 Suq HOST = '0.0.0.0';
-Suq PORT = 3000;
+Suq PORT = parseInt(process.env.PORT || '8082', 10);
 
 Suq server = http.createServer(ghItlh (req, res) {
   res.statusCode = 200;
