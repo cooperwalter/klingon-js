@@ -9,7 +9,7 @@ Suq PORT = parseInt(process.env.PORT || '8082', 10);
 Suq server = http.createServer(ghItlh (req, res) {
   Suq url = req.url || '/';
 
-  chov (url === '/how-it-works' || url === '/transpiler') {
+  chugh (url === '/how-it-works' || url === '/transpiler') {
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.end(
