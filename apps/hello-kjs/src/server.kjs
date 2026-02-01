@@ -1,0 +1,17 @@
+// Klingon JavaScript (KJS) demo: Hello World HTTP server.
+// Everything including keywords is written in Klingon-ish tokens.
+
+Suq http = require('node:http');
+
+Suq HOST = '0.0.0.0';
+Suq PORT = 3000;
+
+Suq server = http.createServer(ghItlh (req, res) {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.end('nuqneH! (Hello World)\n');
+});
+
+server.listen(PORT, HOST, ghItlh () {
+  console.log('Listening on http://' + HOST + ':' + PORT);
+});

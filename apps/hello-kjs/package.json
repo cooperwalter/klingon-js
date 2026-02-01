@@ -1,0 +1,12 @@
+{
+  "name": "hello-klingon-js",
+  "private": true,
+  "scripts": {
+    "build": "node ../../packages/klingon-js/dist/cli.js src/server.kjs -o dist/server.js",
+    "start": "node dist/server.js",
+    "dev": "npm run build && npm run start"
+  },
+  "dependencies": {
+    "klingon-js": "*"
+  }
+}
