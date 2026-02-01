@@ -7,9 +7,43 @@ Suq HOST = '0.0.0.0';
 Suq PORT = parseInt(process.env.PORT || '8082', 10);
 
 Suq server = http.createServer(ghItlh (req, res) {
+  Suq url = req.url || '/';
+
+  chov (url === '/how-it-works' || url === '/transpiler') {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end(
+      [
+        'Klingon JavaScript (KJS) transpiler — how it works',
+        '',
+        'This is a lexical transpiler (token-based), not a full parser:',
+        '  • It scans source code left-to-right.',
+        '  • It detects string literals and comments and copies them verbatim.',
+        '  • Outside of strings/comments, it recognizes identifier tokens.',
+        '  • If an identifier exactly matches a Klingon keyword, it replaces it with the JS keyword.',
+        '',
+        'Example keyword mapping:',
+        '  Suq    → const',
+        '  lIj    → let',
+        '  ghItlh → function',
+        '  chov   → if',
+        '  qaQ    → return',
+        '',
+        'Because it is lexical:',
+        '  • It will NOT rewrite keywords inside strings/comments.',
+        '  • It will NOT understand JS grammar; it simply replaces known tokens.',
+        '',
+        'Source:',
+        '  packages/klingon-js/src/transpile.ts',
+        '',
+      ].join('\n')
+    );
+    qaQ;
+  }
+
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-  res.end('nuqneH! (Hello World)\n');
+  res.end('nuqneH! (Hello World)\nTry /how-it-works\n');
 });
 
 server.listen(PORT, HOST, ghItlh () {
